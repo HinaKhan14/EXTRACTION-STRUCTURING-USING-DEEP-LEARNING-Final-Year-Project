@@ -1,0 +1,62 @@
+
+# Python virtual environments
+venv/
+.venv/
+env/
+buildozer-env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Android build files
+.buildozer/
+.gradle/
+bin/
+build/
+dist/
+*.apk
+*.aab
+
+# Application-generated files
+uploads/
+processed_images/
+exports/
+database/
+config/
+training_results/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and temporary files
+*.log
+*.tmp
+*.backup
+*.bak
+*.backup*
+
+# Credentials and sensitive files
+.env
+.env.*
+*.keystore
+*.jks
+*.pem
+*.key
+local.properties
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Test cache
+.pytest_cache/
+.coverage

@@ -1,0 +1,1149 @@
+# STAGE 9.3 HIDDEN RESULTS
+
+#:import dp kivy.metrics.dp
+
+# ==========================================
+# PROFESSIONAL PRIMARY BUTTON
+# ==========================================
+
+<PrimaryButton@Button>:
+    size_hint_y: None
+    height: dp(50)
+    font_size: "15sp"
+    bold: True
+    color: 1, 1, 1, 1
+    background_normal: ""
+    background_down: ""
+    background_disabled_normal: ""
+    background_color: 0, 0, 0, 0
+
+    canvas.before:
+        Color:
+            rgba: (0.65, 0.73, 0.69, 1) if self.disabled else ((0.07, 0.36, 0.25, 1) if self.state == "down" else (0.09, 0.45, 0.32, 1))
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12)]
+
+
+# ==========================================
+# SECONDARY BUTTON
+# ==========================================
+
+<SecondaryButton@Button>:
+    size_hint_y: None
+    height: dp(46)
+    font_size: "14sp"
+    bold: True
+    color: 0.08, 0.35, 0.25, 1
+    background_normal: ""
+    background_down: ""
+    background_disabled_normal: ""
+    background_color: 0, 0, 0, 0
+
+    canvas.before:
+        Color:
+            rgba: (0.92, 0.94, 0.93, 1) if self.disabled else ((0.79, 0.88, 0.82, 1) if self.state == "down" else (0.88, 0.94, 0.90, 1))
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12)]
+
+
+# ==========================================
+# PROFESSIONAL CARD
+# ==========================================
+
+<CardLayout@SafeBoxLayout>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: self.minimum_height
+    padding: dp(14)
+    spacing: dp(10)
+
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(16)]
+
+
+# ==========================================
+# SECTION TITLE
+# ==========================================
+
+<SectionTitle@Label>:
+    font_size: "18sp"
+    bold: True
+    color: 0.10, 0.22, 0.17, 1
+    size_hint_y: None
+    height: dp(32)
+    text_size: self.size
+    halign: "left"
+    valign: "middle"
+
+
+# ==========================================
+# INPUT LABEL
+# ==========================================
+
+<InputLabel@Label>:
+    font_size: "13sp"
+    color: 0.35, 0.44, 0.39, 1
+    size_hint_y: None
+    height: dp(25)
+    text_size: self.size
+    halign: "left"
+    valign: "middle"
+
+
+# ==========================================
+# BODY LABEL
+# ==========================================
+
+<BodyLabel@Label>:
+    font_size: "13sp"
+    color: 0.35, 0.44, 0.39, 1
+    size_hint_y: None
+    height: dp(38)
+    text_size: self.size
+    halign: "left"
+    valign: "middle"
+
+
+# ==========================================
+# STATISTICS CARD
+# ==========================================
+
+<StatCard@BoxLayout>:
+    orientation: "vertical"
+    padding: dp(7)
+    spacing: dp(3)
+
+    canvas.before:
+        Color:
+            rgba: 0.88, 0.94, 0.90, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12)]
+
+
+<StatValue@Label>:
+    font_size: "25sp"
+    bold: True
+    color: 0.08, 0.35, 0.25, 1
+
+
+<StatCaption@Label>:
+    font_size: "12sp"
+    color: 0.35, 0.44, 0.39, 1
+    size_hint_y: None
+    height: dp(25)
+    text_size: self.size
+    halign: "center"
+    valign: "middle"
+
+
+# ==========================================
+# PREVIEW BUTTON
+# ==========================================
+
+<PreviewButton@SecondaryButton>:
+    height: dp(40)
+    font_size: "12sp"
+
+
+# ==========================================
+# PROGRESS STEP
+# ==========================================
+
+<ProgressStep@BoxLayout>:
+    active: False
+    step_text: ""
+    orientation: "vertical"
+    spacing: dp(5)
+
+    Widget:
+        size_hint_y: None
+        height: dp(5)
+
+        canvas:
+            Color:
+                rgba: (0.09, 0.45, 0.32, 1) if root.active else (0.84, 0.89, 0.86, 1)
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(3)]
+
+    Label:
+        size_hint_y: None
+        height: dp(28)
+        text: root.step_text
+        font_size: "11sp"
+        color: (0.08, 0.35, 0.25, 1) if root.active else (0.45, 0.52, 0.48, 1)
+        text_size: self.size
+        halign: "center"
+        valign: "middle"
+
+
+# ==========================================
+# MAIN SCANNER SCREEN
+# ==========================================
+
+HomeScreen:
+
+    orientation: "vertical"
+
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.97, 0.96, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    ScrollView:
+        id: main_scroll
+
+        do_scroll_x: False
+        do_scroll_y: True
+
+        bar_width: dp(5)
+        scroll_type: ["bars", "content"]
+        scroll_timeout: 250
+        scroll_distance: dp(20)
+
+        BoxLayout:
+
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+
+            padding: dp(16)
+            spacing: dp(12)
+
+            # ==============================
+            # HEADER
+            # ==============================
+
+            Label:
+                text: "Scan Document"
+                font_size: "28sp"
+                bold: True
+                color: 0.08, 0.35, 0.25, 1
+                size_hint_y: None
+                height: dp(42)
+                text_size: self.size
+                halign: "left"
+                valign: "middle"
+
+            BodyLabel:
+                text: "Convert your table into structured data."
+                height: dp(28)
+
+            # ==============================
+            # PROGRESS INDICATOR
+            # ==============================
+
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: None
+                height: dp(38)
+                spacing: dp(8)
+
+                ProgressStep:
+                    active: True
+                    step_text: "1. Select Image"
+
+                ProgressStep:
+                    active: root.has_image or root.has_ocr_result
+                    step_text: "2. Configure"
+
+                ProgressStep:
+                    active: root.is_processing or root.has_result
+                    step_text: "3. Extract"
+
+            # ==============================
+            # RESTORED SCAN BANNER
+            # ==============================
+
+            SafeBoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: dp(105) if root.is_restored_scan else 0
+                opacity: 1 if root.is_restored_scan else 0
+                disabled: not root.is_restored_scan
+                padding: dp(10) if root.is_restored_scan else 0
+                spacing: dp(3)
+
+                canvas.before:
+                    Color:
+                        rgba: 0.88, 0.94, 0.90, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(12)]
+
+                Label:
+                    text: "Viewing Saved Scan"
+                    font_size: "16sp"
+                    bold: True
+                    color: 0.08, 0.35, 0.25, 1
+
+                Label:
+                    text: root.restored_scan_title
+                    font_size: "14sp"
+                    color: 0.09, 0.45, 0.32, 1
+                    text_size: self.size
+                    halign: "center"
+                    valign: "middle"
+                    shorten: True
+
+                Label:
+                    text: "Cell changes are saved automatically."
+                    font_size: "12sp"
+                    color: 0.35, 0.44, 0.39, 1
+
+            # ==============================
+            # IMAGE PREVIEW CARD
+            # ==============================
+
+            CardLayout:
+
+                SectionTitle:
+                    text: root.preview_mode + " Image" if root.has_image else "Select a Table Image"
+
+                FloatLayout:
+                    size_hint_y: None
+                    height: dp(220)
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.92, 0.96, 0.93, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(14)]
+
+                    Image:
+                        id: preview_image
+                        source: root.image_path
+                        fit_mode: "contain"
+                        opacity: 1 if root.has_image else 0
+                        size_hint: 0.95, 0.95
+                        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint: 0.9, 0.7
+                        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                        opacity: 0 if root.has_image else 1
+
+                        Label:
+                            text: "[ + ]"
+                            font_size: "48sp"
+                            bold: True
+                            color: 0.09, 0.45, 0.32, 1
+
+                        Label:
+                            text: "No image selected"
+                            font_size: "17sp"
+                            bold: True
+                            color: 0.08, 0.35, 0.25, 1
+
+                        Label:
+                            text: "JPG, JPEG or PNG"
+                            font_size: "13sp"
+                            color: 0.35, 0.44, 0.39, 1
+
+                BodyLabel:
+                    text: root.image_info if root.has_image or root.is_restored_scan else "Choose an image using Camera or Gallery."
+                    height: dp(60)
+                    text_size: self.width, self.height
+
+                # ==========================
+                # CAMERA AND GALLERY
+                # ==========================
+
+                BoxLayout:
+                    orientation: "horizontal"
+                    size_hint_y: None
+                    height: dp(58)
+                    spacing: dp(10)
+
+                    PrimaryButton:
+                        text: "Camera"
+                        height: dp(58)
+                        disabled: root.is_processing or root.is_exporting
+                        on_release: root.open_camera()
+
+                    SecondaryButton:
+                        text: "Gallery"
+                        height: dp(58)
+                        disabled: root.is_processing or root.is_exporting
+                        on_release: root.upload_image()
+
+                # ==========================
+                # IMAGE PREVIEW OPTIONS
+                # ==========================
+
+                SafeBoxLayout:
+                    orientation: "horizontal"
+                    size_hint_y: None
+                    height: dp(40) if root.has_image else 0
+                    opacity: 1 if root.has_image else 0
+                    disabled: not root.has_image
+                    spacing: dp(5)
+
+                    PreviewButton:
+                        text: "Original"
+                        disabled: not root.original_image_path or root.is_processing or root.is_exporting
+                        on_release: root.show_image_preview("Original")
+
+                    PreviewButton:
+                        text: "Enhanced"
+                        disabled: not root.has_enhanced_image or root.is_processing or root.is_exporting
+                        on_release: root.show_image_preview("Enhanced")
+
+                    PreviewButton:
+                        text: "Detected"
+                        disabled: not root.result_image_path or root.is_processing or root.is_exporting
+                        on_release: root.show_image_preview("Detected")
+
+                SecondaryButton:
+                    text: "Close Saved Scan" if root.is_restored_scan else "Remove Image"
+                    height: dp(42) if root.has_image or root.is_restored_scan else 0
+                    opacity: 1 if root.has_image or root.is_restored_scan else 0
+                    disabled: (not root.has_image and not root.is_restored_scan) or root.is_processing or root.is_exporting
+                    on_release: root.remove_image()
+
+            # ==============================
+            # RECOGNITION SETTINGS
+            # ==============================
+
+            CardLayout:
+
+                SectionTitle:
+                    text: "Recognition Settings"
+
+                BodyLabel:
+                    text: "Choose the type of content in your table."
+                    height: dp(30)
+
+                InputLabel:
+                    text: "Recognition Mode"
+
+                Spinner:
+                    id: recognition_spinner
+
+                    text: root.recognition_mode
+
+                    values: ["Printed Text", "Handwritten Numbers", "Mixed Table"]
+
+                    size_hint_y: None
+                    height: dp(50)
+
+                    font_size: "14sp"
+
+                    background_normal: ""
+                    background_color: 0.88, 0.94, 0.90, 1
+                    color: 0.08, 0.35, 0.25, 1
+
+                    disabled: root.is_processing or root.is_exporting or root.is_restored_scan
+
+                    on_text: root.recognition_mode = self.text
+
+                BodyLabel:
+                    text: "OCR for printed text." if root.recognition_mode == "Printed Text" else ("CNN for handwritten digits." if root.recognition_mode == "Handwritten Numbers" else "OCR and CNN combined for mixed tables.")
+                    height: dp(40)
+
+                # ==========================
+                # HANDWRITTEN COLUMNS
+                # ==========================
+
+                SafeBoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: dp(112) if root.recognition_mode == "Mixed Table" else 0
+                    opacity: 1 if root.recognition_mode == "Mixed Table" else 0
+                    disabled: root.recognition_mode != "Mixed Table" or root.is_processing or root.is_exporting or root.is_restored_scan
+                    spacing: dp(5)
+
+                    InputLabel:
+                        text: "Handwritten Columns"
+
+                    TextInput:
+                        id: columns_input
+                        text: root.handwritten_columns
+                        hint_text: "Example: 3, 4"
+                        multiline: False
+                        size_hint_y: None
+                        height: dp(45)
+                        font_size: "15sp"
+                        padding: dp(10), dp(10)
+                        background_normal: ""
+                        background_active: ""
+                        background_color: 0.94, 0.97, 0.95, 1
+                        foreground_color: 0.10, 0.22, 0.17, 1
+                        on_text: root.handwritten_columns = self.text
+
+                    BodyLabel:
+                        text: "Enter column numbers separated by commas."
+                        font_size: "11sp"
+                        height: dp(28)
+
+                # ==========================
+                # HEADER ROWS
+                # ==========================
+
+                SafeBoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: dp(80) if root.recognition_mode != "Printed Text" else 0
+                    opacity: 1 if root.recognition_mode != "Printed Text" else 0
+                    disabled: root.recognition_mode == "Printed Text" or root.is_processing or root.is_exporting or root.is_restored_scan
+                    spacing: dp(5)
+
+                    InputLabel:
+                        text: "Number of Header Rows"
+
+                    TextInput:
+                        id: header_input
+                        text: root.header_rows
+                        multiline: False
+                        input_filter: "int"
+                        size_hint_y: None
+                        height: dp(45)
+                        font_size: "15sp"
+                        padding: dp(10), dp(10)
+                        background_normal: ""
+                        background_active: ""
+                        background_color: 0.94, 0.97, 0.95, 1
+                        foreground_color: 0.10, 0.22, 0.17, 1
+                        on_text: root.header_rows = self.text
+
+            # ==============================
+            # IMAGE ENHANCEMENT
+            # ==============================
+
+            CardLayout:
+
+                BoxLayout:
+                    orientation: "horizontal"
+                    size_hint_y: None
+                    height: dp(55)
+                    spacing: dp(8)
+
+                    BoxLayout:
+                        orientation: "vertical"
+
+                        SectionTitle:
+                            text: "Image Enhancement"
+                            font_size: "17sp"
+
+                        InputLabel:
+                            text: "Improve image quality"
+
+                    Switch:
+                        active: root.preprocessing_enabled
+                        size_hint_x: None
+                        width: dp(65)
+                        disabled: root.is_processing or root.is_exporting or root.is_restored_scan
+                        on_active: root.preprocessing_enabled = self.active; advanced_options.opacity = advanced_options.opacity if self.active else 0
+
+                SecondaryButton:
+                    id: advanced_toggle
+                    text: "Hide Advanced Options" if advanced_options.opacity and root.preprocessing_enabled else "Advanced Options"
+                    height: dp(42) if root.preprocessing_enabled else 0
+                    opacity: 1 if root.preprocessing_enabled else 0
+                    disabled: not root.preprocessing_enabled or root.is_processing or root.is_exporting or root.is_restored_scan
+                    on_release: advanced_options.opacity = 0 if advanced_options.opacity else 1
+
+                SafeBoxLayout:
+                    id: advanced_options
+
+                    orientation: "vertical"
+
+                    size_hint_y: None
+
+                    height: dp(135) if root.preprocessing_enabled and self.opacity else 0
+
+                    opacity: 0
+
+                    disabled: not root.preprocessing_enabled or not self.opacity or root.is_processing or root.is_exporting or root.is_restored_scan
+
+                    spacing: dp(5)
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(40)
+
+                        Label:
+                            text: "Perspective Correction"
+                            font_size: "13sp"
+                            color: 0.10, 0.22, 0.17, 1
+                            text_size: self.size
+                            halign: "left"
+                            valign: "middle"
+
+                        CheckBox:
+                            active: root.perspective_enabled
+                            size_hint_x: None
+                            width: dp(45)
+                            color: 0.09, 0.45, 0.32, 1
+                            on_active: root.perspective_enabled = self.active
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(40)
+
+                        Label:
+                            text: "Automatic Deskew"
+                            font_size: "13sp"
+                            color: 0.10, 0.22, 0.17, 1
+                            text_size: self.size
+                            halign: "left"
+                            valign: "middle"
+
+                        CheckBox:
+                            active: root.deskew_enabled
+                            size_hint_x: None
+                            width: dp(45)
+                            color: 0.09, 0.45, 0.32, 1
+                            on_active: root.deskew_enabled = self.active
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(40)
+
+                        Label:
+                            text: "Contrast Enhancement"
+                            font_size: "13sp"
+                            color: 0.10, 0.22, 0.17, 1
+                            text_size: self.size
+                            halign: "left"
+                            valign: "middle"
+
+                        CheckBox:
+                            active: root.enhancement_enabled
+                            size_hint_x: None
+                            width: dp(45)
+                            color: 0.09, 0.45, 0.32, 1
+                            on_active: root.enhancement_enabled = self.active
+
+            # ==============================
+            # EXTRACT TABLE BUTTON
+            # ==============================
+
+
+            # ==============================
+            # IMMEDIATE STATUS
+            # ==============================
+
+            Label:
+                id: immediate_status
+                text: root.status
+                font_size: "13sp"
+                color: 0.08, 0.35, 0.25, 1
+                size_hint_y: None
+                height: dp(65)
+                text_size: self.width - dp(12), self.height
+                halign: "center"
+                valign: "middle"
+
+            # ==============================
+            # PROCESSING MESSAGE
+            # ==============================
+
+            SafeBoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: dp(85) if root.is_processing else 0
+                opacity: 1 if root.is_processing else 0
+                disabled: not root.is_processing
+                padding: dp(10)
+
+                canvas.before:
+                    Color:
+                        rgba: 0.88, 0.94, 0.90, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(12)]
+
+                Label:
+                    text: "Processing your table..."
+                    font_size: "16sp"
+                    bold: True
+                    color: 0.08, 0.35, 0.25, 1
+
+                Label:
+                    text: "Please wait until extraction finishes."
+                    font_size: "12sp"
+                    color: 0.35, 0.44, 0.39, 1
+
+            # ==============================
+            # ENHANCEMENT RESULTS
+            # ==============================
+
+            SafeBoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: 0
+                opacity: 0
+                disabled: True
+                padding: 0
+                spacing: dp(8)
+
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(16)]
+
+                SectionTitle:
+                    text: "Enhancement Results"
+
+                BodyLabel:
+                    text: "Document Boundary: " + ("Found" if root.document_detected else ("Not recorded" if root.is_restored_scan else "Not Found"))
+                    height: dp(30)
+
+                BodyLabel:
+                    text: "Rotation Correction: {:.2f} degrees".format(root.rotation_angle)
+                    height: dp(30)
+
+            # ==============================
+            # TABLE DETECTION RESULTS
+            # ==============================
+
+            SafeBoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: 0
+                opacity: 0
+                disabled: True
+                padding: 0
+                spacing: dp(8)
+
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(16)]
+
+                SectionTitle:
+                    text: "Table Structure"
+
+                BoxLayout:
+                    spacing: dp(7)
+
+                    StatCard:
+
+                        StatValue:
+                            text: str(root.total_rows)
+
+                        StatCaption:
+                            text: "Rows"
+
+                    StatCard:
+
+                        StatValue:
+                            text: str(root.total_columns)
+
+                        StatCaption:
+                            text: "Columns"
+
+                    StatCard:
+
+                        StatValue:
+                            text: str(root.total_cells)
+
+                        StatCaption:
+                            text: "Cells"
+
+            # ==============================
+            # RECOGNITION RESULTS
+            # ==============================
+
+            SafeBoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: 0
+                opacity: 0
+                disabled: True
+                padding: 0
+                spacing: dp(8)
+
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(16)]
+
+                SectionTitle:
+                    text: "Recognition Results"
+
+                BoxLayout:
+                    spacing: dp(7)
+
+                    StatCard:
+
+                        StatValue:
+                            text: str(root.ocr_count)
+
+                        StatCaption:
+                            text: "OCR Cells"
+
+                    StatCard:
+
+                        StatValue:
+                            text: str(root.cnn_count)
+
+                        StatCaption:
+                            text: "CNN Cells"
+
+                    StatCard:
+
+                        StatValue:
+                            text: str(root.review_count)
+                            color: (0.75, 0.40, 0.10, 1) if root.review_count else (0.08, 0.35, 0.25, 1)
+
+                        StatCaption:
+                            text: "Review"
+
+            # ==============================
+            # EDITABLE TABLE
+            # ==============================
+
+            SafeBoxLayout:
+                orientation: "vertical"
+
+                size_hint_y: None
+
+                height: 0
+
+                opacity: 0
+
+                disabled: True
+
+                padding: 0
+
+                spacing: dp(10) if root.has_ocr_result else 0
+
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(16)]
+
+                SectionTitle:
+                    text: "Editable Table"
+
+                BodyLabel:
+                    text: "Tap any cell to correct extracted text."
+                    height: dp(35)
+
+                BodyLabel:
+                    text: "Orange: Review required | Purple: CNN"
+                    font_size: "11sp"
+                    height: dp(30)
+
+                Label:
+                    text: str(root.review_count) + " cells require review" if root.review_count else "No pending cell reviews"
+                    color: (0.75, 0.40, 0.10, 1) if root.review_count else (0.09, 0.45, 0.32, 1)
+                    font_size: "13sp"
+                    bold: True
+                    size_hint_y: None
+                    height: dp(30)
+
+                ScrollView:
+                    id: table_scroll
+
+                    do_scroll_x: True
+                    do_scroll_y: True
+
+                    size_hint_y: None
+
+                    height: dp(280)
+
+                    bar_width: dp(5)
+
+                    scroll_type: ["bars", "content"]
+
+                    GridLayout:
+                        id: editable_table
+
+                        cols: 1
+
+                        size_hint: None, None
+
+                        width: self.minimum_width
+
+                        height: self.minimum_height
+
+                        spacing: dp(2)
+
+                        padding: dp(2)
+
+                SecondaryButton:
+                    text: "Confirm Manual Review"
+                    disabled: root.review_count == 0 or root.is_exporting
+                    on_release: root.confirm_review()
+
+                SecondaryButton:
+                    text: "Copy Table Data"
+                    on_release: root.copy_table_data()
+
+                SecondaryButton:
+                    text: "Print Table to Terminal"
+                    on_release: root.print_table_data()
+
+            # ==============================
+            # EXCEL EXPORT BUTTON
+            # ==============================
+
+
+            # ==============================
+            # EXPORT PROCESSING
+            # ==============================
+
+            Label:
+                text: "Creating your Excel spreadsheet..."
+                font_size: "13sp"
+                color: 0.09, 0.45, 0.32, 1
+                size_hint_y: None
+                height: dp(35) if root.is_exporting else 0
+                opacity: 1 if root.is_exporting else 0
+
+            # ==============================
+            # EXPORT SUCCESS CARD
+            # ==============================
+
+            SafeBoxLayout:
+                orientation: "vertical"
+
+                size_hint_y: None
+
+                height: 0
+
+                opacity: 0
+
+                disabled: True
+
+                padding: 0
+
+                spacing: dp(8)
+
+                canvas.before:
+                    Color:
+                        rgba: 0.88, 0.94, 0.90, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(16)]
+
+                SectionTitle:
+                    text: "Excel File Ready"
+
+                BodyLabel:
+                    text: root.export_filename
+                    height: dp(40)
+
+                PrimaryButton:
+                    text: "Open Excel File"
+                    on_release: root.open_excel_file()
+
+                SecondaryButton:
+                    text: "Open Export Folder"
+                    on_release: root.open_export_folder()
+
+                SecondaryButton:
+                    text: "Copy File Path"
+                    on_release: root.copy_export_path()
+
+            # ==============================
+            # LOCAL DATABASE STORAGE
+            # ==============================
+
+            CardLayout:
+
+                SectionTitle:
+                    text: "Local Storage"
+
+                BoxLayout:
+                    orientation: "horizontal"
+                    size_hint_y: None
+                    height: dp(85)
+                    spacing: dp(8)
+
+                    StatCard:
+
+                        StatValue:
+                            text: str(root.saved_scan_count)
+
+                        StatCaption:
+                            text: "Saved Scans"
+
+                    StatCard:
+
+                        StatValue:
+                            text: "#" + str(root.current_scan_id) if root.current_scan_id else "--"
+
+                        StatCaption:
+                            text: "Current Scan"
+
+                Label:
+                    text: "Saved to database" if root.is_scan_saved else "No current saved scan"
+                    font_size: "14sp"
+                    bold: True
+                    color: 0.09, 0.45, 0.32, 1
+                    size_hint_y: None
+                    height: dp(30)
+
+                Label:
+                    id: database_status_label
+
+                    text: root.database_status
+
+                    font_size: "12sp"
+
+                    color: 0.35, 0.44, 0.39, 1
+
+                    size_hint_y: None
+
+                    height: dp(55)
+
+                    text_size: self.width, self.height
+
+                    halign: "center"
+
+            # ==============================
+            # FINAL STATUS
+            # ==============================
+
+            Label:
+                id: status_label
+
+                text: root.status
+
+                font_size: "12sp"
+
+                color: 0.35, 0.44, 0.39, 1
+
+                size_hint_y: None
+
+                height: dp(65)
+
+                text_size: self.width, self.height
+
+                halign: "center"
+
+            Label:
+                text: "TableScan | AI Table Extractor"
+                font_size: "11sp"
+                color: 0.35, 0.44, 0.39, 1
+                size_hint_y: None
+                height: dp(35)
+
+
+    # ======================================
+    # FIXED ACTION BAR
+    # ======================================
+
+    BoxLayout:
+
+        orientation: "vertical"
+
+        size_hint_y: None
+
+        height: dp(100)
+
+        padding: dp(12), dp(6)
+
+        spacing: dp(5)
+
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+
+            text: "Select an image to begin" if not root.has_image and not root.has_ocr_result else ("Processing your table..." if root.is_processing else ("Table ready for export" if root.has_ocr_result else "Image ready for conversion"))
+
+            font_size: "12sp"
+
+            color: 0.08, 0.35, 0.25, 1
+
+            size_hint_y: None
+
+            height: dp(25)
+
+            text_size: self.size
+
+            halign: "center"
+
+            valign: "middle"
+
+        BoxLayout:
+
+            orientation: "horizontal"
+
+            spacing: dp(10)
+
+            size_hint_y: None
+
+            height: dp(55)
+
+            # ==============================
+            # CONVERT TABLE BUTTON
+            # ==============================
+
+            PrimaryButton:
+
+                id: extract_button
+
+                text: "Converting..." if root.is_processing else ("Scan Loaded" if root.is_restored_scan else "Convert Table")
+
+                height: dp(55)
+
+                font_size: "14sp"
+
+                disabled: not root.has_image or root.is_processing or root.is_exporting or root.is_restored_scan
+
+                on_press: print("[UI] Convert button pressed", flush=True)
+
+                on_release: root.extract_table()
+
+            # ==============================
+            # EXPORT EXCEL BUTTON
+            # ==============================
+
+            PrimaryButton:
+
+                id: export_button
+
+                text: "Exporting..." if root.is_exporting else "Export Excel"
+
+                height: dp(55)
+
+                font_size: "14sp"
+
+                disabled: not root.has_ocr_result or root.is_processing or root.is_exporting
+
+                on_press: print("[UI] Export button pressed", flush=True)
+
+                on_release: root.open_export_dialog()
+

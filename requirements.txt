@@ -1,0 +1,8 @@
+kivy==2.3.2
+pillow
+numpy
+opencv-python-headless
+pytesseract
+tensorflow
+openpyxl
+et_xmlfile
