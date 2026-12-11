@@ -53,7 +53,7 @@ BASE_DIR = Path(__file__).resolve().parent
 # ==========================================
 
 if platform not in ("android", "ios"):
-    Window.size = (390, 760)
+    Window.size = (390, 650)
 
 Window.clearcolor = (0.96, 0.98, 0.97, 1)
 

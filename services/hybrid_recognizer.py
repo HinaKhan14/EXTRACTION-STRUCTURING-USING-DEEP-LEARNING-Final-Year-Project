@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from services.platform_ocr import PlatformOCRService
-
+from services.number_recognizer import NumberRecognizer
 
 class HybridRecognizer:
 

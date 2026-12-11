@@ -402,3 +402,24 @@ and Structuring Using Deep Learning
 
 
 
+
+## Application Screenshots
+
+### Dashboard and Scanner
+
+<p align="center">
+  <img src="screenshots/dashboard.png" width="32%" alt="Dashboard" />
+  <img src="screenshots/image-upload-1.png" width="32%" alt="Image Upload" />
+  <img src="screenshots/image-upload-2.png" width="32%" alt="Image Upload" />
+  <img src="screenshots/loading-screen.png" width="32%" alt="Loading Screen" />
+  <img src="screenshots/scan-result-screen-1.png" width="32%" alt="Table Detection" />
+   <img src="screenshots/scan-result-screen-2.png" width="32%" alt="Table Detection 2" />
+    <img src="screenshots/scan-result-screen-3.png" width="32%" alt="Table Detection 3" />
+</p>
+
+### Results and Data Management
+
+<p align="center">
+  <img src="screenshots/excel-export.png" width="32%" alt="Excel Export" />
+  <img src="screenshots/after-export.png" width="32%" alt="Export" />
+</p>
